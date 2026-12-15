@@ -1,0 +1,16 @@
+# Modbus TCP simulator: one modbus-server container that serves preset values.
+# Image (tag and digest) and config file are the ones PLCstack tested on 2026-12-15.
+# Changed from the tested setup (listed in README.md under "Not tested"):
+#   - port published on 127.0.0.1 only (the test used an internal Docker network, no host port)
+#   - restart policy "unless-stopped" (the test used "no")
+
+services:
+  simulator:
+    image: oitc/modbus-server:2.3.0@sha256:32bfe144512e1f070cf7e7e2513cdcb774d74db142ee5dbad45b21d6d705ab97
+    restart: unless-stopped
+    environment:
+      CONFIG_FILE: /config/modbus_server.json   # where the server finds its config inside the container
+    volumes:
+      - ./config/modbus_server.json:/config/modbus_server.json:ro   # register values, read-only
+    ports:
+      - "127.0.0.1:5020:5020"   # Modbus TCP; the server listens on port 5020 inside the container

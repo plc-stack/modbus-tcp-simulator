@@ -1,0 +1,18 @@
+Modbus TCP simulator
+Copyright (c) 2026 PLCstack
+
+The files in this repository (docker-compose.yml, config/modbus_server.json,
+README.md) are released under the MIT licence in LICENSE.
+
+This repository does not contain the simulator software. When you start it,
+Docker downloads the image oitc/modbus-server:2.3.0 from Docker Hub. That
+image is the work of the modbus-server project:
+
+  https://github.com/cybcon/modbus-server
+
+It is released under the project's own MIT licence:
+
+  https://github.com/cybcon/modbus-server/blob/main/LICENSE
+
+The licence in this repository does not cover the image. The image's own
+licence and the licences of the software inside it apply to it.

@@ -1,0 +1,35 @@
+{
+"server": {
+  "listenerAddress": "0.0.0.0",
+  "listenerPort": 5020,
+  "protocol": "TCP",
+  "tlsParams": {
+    "description": "path to certificate and private key to enable tls",
+    "privateKey": null,
+    "certificate": null
+    },
+  "logging": {
+    "format": "%(asctime)-15s %(threadName)-15s  %(levelname)-8s %(module)-15s:%(lineno)-8s %(message)s",
+    "logLevel": "INFO"
+    }
+  },
+"persistence": {
+  "enabled": false,
+  "file": "/data/modbus_registers.json",
+  "saveInterval": 30
+  },
+"metrics": {
+  "enabled": false,
+  "address": "0.0.0.0",
+  "port": 9090,
+  "path": "/metrics"
+},
+"registers": {
+  "description": "PLCstack test values. Keys are shifted by +1: key N is served at Modbus address N-1 (seen in the test). Address 0..2 of HR = 1234, then float 123.456 ABCD over addresses 1-2.",
+  "initializeUndefinedRegisters": true,
+  "discreteInput": { "1": true },
+  "coils": { "1": true, "2": false },
+  "holdingRegister": { "1": 1234, "2": "0x42F6", "3": "0xE979" },
+  "inputRegister": { "1": 4321 }
+  }
+}
